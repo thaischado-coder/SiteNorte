@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Norte Signs — Materiais e corte técnico para comunicação visual</title>
+<meta name="description" content="Distribuidora técnica de chapas, ACM, policarbonato, LED e serviços de corte Router e Laser em Belém / PA. Pronta entrega e suporte especializado." />
+
+<!-- Resources referenced from JS/JSX (lifted for offline bundling) -->
+<meta name="ext-resource-dependency" content="assets/hero-laser.png" data-resource-id="heroLaser" />
+<meta name="ext-resource-dependency" content="assets/solution-operator.png" data-resource-id="solutionOperator" />
+<meta name="ext-resource-dependency" content="assets/logo-horizontal.png" data-resource-id="logoHeader" />
+<meta name="ext-resource-dependency" content="assets/logo-horizontal-white.png" data-resource-id="logoFooter" />
+<meta name="ext-resource-dependency" content=".image-slots.state.json" data-resource-id="imageSlotsState" />
+
+<template id="__bundler_thumbnail" data-bg-color="#14253f">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#14253f"/>
+    <g transform="translate(600 400)">
+      <rect x="-150" y="-44" width="300" height="88" rx="10" fill="#f5682e"/>
+      <text x="0" y="14" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="900" font-size="58" fill="#ffffff" letter-spacing="-2">NORTE</text>
+      <text x="0" y="92" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="26" fill="#8f9ec2" letter-spacing="6">SIGNS</text>
+    </g>
+  </svg>
+</template>
+<link rel="stylesheet" href="styles/colors_and_type.css" />
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="image-slot.js"></script>
+<style>
+  html, body { margin: 0; }
+  body { background: var(--bg); }
+
+  /* image-slot integrates with our design — soft surface, navy outline on hover */
+  image-slot {
+    background: var(--surface-3);
+  }
+
+  /* Smooth page transitions */
+  main { animation: fadeIn 240ms var(--ease) both; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Better focus on nav links */
+  a:focus-visible { outline-offset: 6px; border-radius: 2px; }
+
+  /* Hide scrollbar but keep functionality on horizontal scrollers */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script type="text/babel" src="src/ui.jsx"></script>
+<script type="text/babel" src="src/Header.jsx"></script>
+<script type="text/babel" src="src/Footer.jsx"></script>
+<script type="text/babel" src="src/HomePage.jsx"></script>
+<script type="text/babel" src="src/ServicosPage.jsx"></script>
+<script type="text/babel" src="src/ProdutosPage.jsx"></script>
+<script type="text/babel" src="src/SobrePage.jsx"></script>
+<script type="text/babel" src="src/ProjetosPage.jsx"></script>
+
+<script type="text/babel">
+const VALID = ['home', 'servicos', 'produtos', 'sobre', 'projetos'];
+
+const readHash = () => {
+  const h = (window.location.hash || '#home').replace(/^#/, '');
+  return VALID.includes(h) ? h : 'home';
+};
+
+function App() {
+  const [page, setPage] = React.useState(readHash());
+
+  React.useEffect(() => {
+    const onHash = () => setPage(readHash());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  React.useEffect(() => {
+    refreshIcons();
+    // smooth-scroll to top on page change (but don't fight in-page anchors)
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [page]);
+
+  const onNav = (p) => {
+    if (window.location.hash !== '#' + p) {
+      window.location.hash = '#' + p;
+    }
+    setPage(p);
+  };
+
+  return (
+    <>
+      <Header onNav={onNav} current={page} />
+      {page === 'home'     && <HomePage     onNav={onNav} />}
+      {page === 'servicos' && <ServicosPage onNav={onNav} />}
+      {page === 'produtos' && <ProdutosPage onNav={onNav} />}
+      {page === 'sobre'    && <SobrePage    onNav={onNav} />}
+      {page === 'projetos' && <ProjetosPage onNav={onNav} />}
+      <Footer onNav={onNav} />
+      <FloatingWhatsApp />
+    </>
+  );
+}
+
+const FloatingWhatsApp = () => (
+  <a
+    href="https://wa.me/559132537988"
+    target="_blank"
+    rel="noopener"
+    aria-label="Fale com a Norte Signs no WhatsApp"
+    style={{
+      position: 'fixed', bottom: 24, right: 24, zIndex: 80,
+      width: 60, height: 60, borderRadius: 999,
+      background: '#25d366', color: '#fff',
+      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+      boxShadow: '0 8px 24px rgba(37,211,102,.40), 0 2px 6px rgba(0,0,0,.18)',
+      textDecoration: 'none',
+      transition: 'transform var(--t-fast) var(--ease)',
+    }}
+    onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.08)'}
+    onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+  >
+    <WhatsAppGlyph size={30} />
+  </a>
+);
+
+ReactDOM.createRoot(document.getElementById('app')).render(<App />);
+</script>
+</body>
+</html>

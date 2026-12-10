@@ -1,0 +1,322 @@
+/* =========================================================================
+   Norte Signs — Design System Tokens
+   Fonte primária: Mulish (Google Fonts — aproximação do wordmark do logo)
+   Fonte mono:    JetBrains Mono
+   Cores marca:   Orange #f5682e, Navy #1a2e55
+   ========================================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@100;200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+:root {
+  /* ---------- BRAND CORE ---------- */
+  --orange:           #f5682e;
+  --orange-600:       #e35a22;   /* hover */
+  --orange-700:       #cf4f1c;   /* press */
+  --orange-500:       #f5682e;   /* base */
+  --orange-400:       #f8884f;
+  --orange-300:       #faa57d;
+  --orange-200:       #fcc6ad;
+  --orange-100:       #fde2d2;
+  --orange-50:        #fef2eb;
+
+  --navy:             #1a2e55;
+  --navy-900:         #0f1c36;   /* deeper */
+  --navy-800:         #14253f;
+  --navy-700:         #1a2e55;   /* base */
+  --navy-600:         #2a4377;
+  --navy-500:         #3c5895;
+  --navy-400:         #6177ad;
+  --navy-300:         #8f9ec2;
+  --navy-200:         #c2cad9;
+  --navy-100:         #e2e6ef;
+  --navy-50:          #f1f3f8;
+
+  /* Azure — azul mais claro, vibrante, moderno (acentos UI, dataviz) */
+  --azure:            #2776c4;
+  --azure-700:        #195a9c;
+  --azure-600:        #2776c4;
+  --azure-500:        #4b94db;
+  --azure-400:        #7eb1e5;
+  --azure-300:        #b0cfee;
+  --azure-200:        #d7e5f5;
+  --azure-100:        #ebf2fa;
+  --azure-50:         #f5f8fd;
+
+  /* ---------- NEUTRALS (cool, navy-tinted) ---------- */
+  --ink:              #14253f;   /* highest-contrast text */
+  --ink-2:            #2c3a55;   /* secondary text */
+  --ink-3:            #5a6680;   /* tertiary / meta */
+  --ink-4:            #8e96aa;   /* placeholder */
+  --line:             #e6e8ee;   /* borders */
+  --line-strong:      #c9cdd9;   /* emphasised borders */
+  --surface:          #ffffff;   /* primary surface (cards) */
+  --surface-2:        #faf7f2;   /* bege institucional — fundo de seção */
+  --surface-3:        #f1f3f8;   /* fundo sutil frio */
+  --bg:               #ffffff;   /* page bg default */
+  --bg-dark:          #14253f;   /* dark sections */
+  --on-dark:          #f1f3f8;   /* text on dark */
+
+  /* ---------- SEMANTIC ---------- */
+  --success:          #1f9d6b;
+  --success-bg:       #e6f5ee;
+  --warning:          #d98c1c;
+  --warning-bg:       #fbf1de;
+  --danger:           #d93838;
+  --danger-bg:        #fbe5e5;
+  --info:             #2776c4;
+  --info-bg:          #e3f0fb;
+
+  /* ---------- SHADOWS ---------- */
+  --shadow-xs:        0 1px 1px rgba(26, 46, 85, .04);
+  --shadow-sm:        0 1px 2px rgba(26, 46, 85, .06), 0 1px 1px rgba(26, 46, 85, .04);
+  --shadow-md:        0 8px 24px rgba(26, 46, 85, .08), 0 2px 4px rgba(26, 46, 85, .05);
+  --shadow-lg:        0 24px 48px rgba(26, 46, 85, .16);
+  --shadow-glow-orange: 0 0 0 4px rgba(245, 104, 46, .18);
+
+  /* ---------- RADII ---------- */
+  --radius-xs:        4px;
+  --radius-sm:        6px;
+  --radius-md:        10px;
+  --radius-lg:        14px;
+  --radius-xl:        20px;
+  --radius-pill:      999px;
+
+  /* ---------- SPACING (4px base) ---------- */
+  --space-0:          0;
+  --space-1:          4px;
+  --space-2:          8px;
+  --space-3:          12px;
+  --space-4:          16px;
+  --space-5:          20px;
+  --space-6:          24px;
+  --space-7:          32px;
+  --space-8:          40px;
+  --space-9:          48px;
+  --space-10:         64px;
+  --space-11:         80px;
+  --space-12:         96px;
+  --space-13:         128px;
+
+  /* ---------- LAYOUT ---------- */
+  --container:        1280px;
+  --header-h:         80px;
+  --gap:              24px;
+
+  /* ---------- TYPOGRAPHY: FAMILIES ----------
+     Mahameru (uploaded brand font) — APENAS para títulos principais
+       (display-*, h1). Visual heavy, máximo impacto.
+     DM Sans — corpo, UI, h2/h3/h4 e tudo o que não for display.
+       Família neutra moderna, empresarial, legível em qualquer escala.
+     ----------------------------------------- */
+  --font-display:     "DM Sans", "Helvetica Neue", system-ui, sans-serif;
+  --font-body:        "DM Sans", "Helvetica Neue", system-ui, sans-serif;
+  --font-mono:        "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* ---------- TYPOGRAPHY: SCALE ----------
+     display-* + h1 usam Mahameru (font-display).
+     h2 em diante usam DM Sans (font-body) com pesos 500/600/700.
+     ----------------------------------------- */
+  --type-display-xl:  900 88px/0.95 var(--font-display);
+  --type-display-lg:  900 64px/0.98 var(--font-display);
+  --type-display-md:  900 48px/1.0  var(--font-display);
+  --type-h1:          900 40px/1.05 var(--font-display);
+  --type-h2:          700 32px/1.15 var(--font-body);
+  --type-h3:          700 22px/1.30 var(--font-body);
+  --type-h4:          600 18px/1.35 var(--font-body);
+  --type-body-lg:     400 18px/1.55 var(--font-body);
+  --type-body:        400 16px/1.55 var(--font-body);
+  --type-body-sm:     400 14px/1.50 var(--font-body);
+  --type-caption:     500 12px/1.40 var(--font-body);
+  --type-eyebrow:     600 12px/1.20 var(--font-body);
+  --type-mono:        500 13px/1.50 var(--font-mono);
+
+  /* ---------- MOTION ---------- */
+  --ease:             cubic-bezier(.2, .8, .2, 1);
+  --t-fast:           120ms;
+  --t-base:           180ms;
+  --t-slow:           320ms;
+
+  /* ---------- ICONS ---------- */
+  --icon-sm:          16px;
+  --icon-md:          20px;
+  --icon-lg:          24px;
+  --icon-stroke:      2;
+}
+
+/* =========================================================================
+   ELEMENT DEFAULTS (semantic baseline)
+   ========================================================================= */
+html { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: inherit; }
+
+body {
+  margin: 0;
+  font: var(--type-body);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1 { font: var(--type-h1); color: var(--ink); margin: 0 0 var(--space-4); letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font: var(--type-h2); color: var(--ink); margin: 0 0 var(--space-3); letter-spacing: -0.01em; text-wrap: balance; }
+h3 { font: var(--type-h3); color: var(--ink); margin: 0 0 var(--space-2); text-wrap: balance; }
+h4 { font: var(--type-h4); color: var(--ink); margin: 0 0 var(--space-2); }
+p  { margin: 0 0 var(--space-4); color: var(--ink-2); text-wrap: pretty; }
+small { font: var(--type-body-sm); color: var(--ink-3); }
+code, pre { font: var(--type-mono); }
+a {
+  color: var(--navy-700);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  transition: color var(--t-fast) var(--ease);
+}
+a:hover { color: var(--orange); }
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* =========================================================================
+   UTILITY CLASSES
+   ========================================================================= */
+.eyebrow {
+  font: var(--type-eyebrow);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--azure);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1.5px;
+  background: currentColor;
+  display: inline-block;
+}
+
+.display-xl { font: var(--type-display-xl); letter-spacing: -0.025em; color: var(--ink); }
+.display-lg { font: var(--type-display-lg); letter-spacing: -0.02em;  color: var(--ink); }
+.display-md { font: var(--type-display-md); letter-spacing: -0.015em; color: var(--ink); }
+.mono       { font: var(--type-mono); color: var(--ink-2); }
+
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+@media (min-width: 900px) {
+  .container { padding-inline: var(--space-9); }
+}
+
+/* =========================================================================
+   BUTTONS
+   ========================================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 12px 20px;
+  font: 700 15px/1 var(--font-body);
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--t-base) var(--ease);
+  white-space: nowrap;
+}
+.btn--primary {
+  background: var(--orange);
+  color: #fff;
+}
+.btn--primary:hover { background: var(--orange-600); color: #fff; }
+.btn--primary:active { background: var(--orange-700); transform: scale(.98); }
+
+.btn--secondary {
+  background: transparent;
+  color: var(--navy-700);
+  border-color: var(--navy-700);
+}
+.btn--secondary:hover { background: rgba(26,46,85,.05); color: var(--navy-700); }
+.btn--secondary:active { background: rgba(26,46,85,.10); transform: scale(.98); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink-2);
+  border-color: transparent;
+}
+.btn--ghost:hover { background: var(--surface-3); color: var(--ink); }
+
+.btn--whatsapp {
+  background: #25d366;
+  color: #fff;
+}
+.btn--whatsapp:hover { background: #1ebd5a; }
+
+.btn--lg { padding: 16px 28px; font-size: 16px; }
+.btn--sm { padding: 8px 14px; font-size: 13px; }
+
+/* =========================================================================
+   TAGS / BADGES
+   ========================================================================= */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font: 600 12px/1 var(--font-body);
+  border-radius: var(--radius-pill);
+  background: var(--navy-50);
+  color: var(--navy-700);
+}
+.tag--orange { background: var(--orange-50); color: var(--orange-700); }
+.tag--success { background: var(--success-bg); color: var(--success); }
+.tag--warning { background: var(--warning-bg); color: var(--warning); }
+.tag--solid-navy { background: var(--navy-700); color: #fff; }
+
+/* =========================================================================
+   CARDS
+   ========================================================================= */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-7);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* =========================================================================
+   FORM CONTROLS
+   ========================================================================= */
+.input, .textarea, .select {
+  width: 100%;
+  padding: 12px 14px;
+  font: var(--type-body);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.input::placeholder, .textarea::placeholder { color: var(--ink-4); }
+.input:focus, .textarea:focus, .select:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: var(--shadow-glow-orange);
+}
+.label {
+  display: block;
+  font: 600 13px/1.3 var(--font-body);
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
