@@ -66,11 +66,13 @@ const OpenStatusChip = () => {
 
 const Header = ({ onNav, current }) => {
   const [openMenu, setOpenMenu] = React.useState(null);
+  const [mobileOpen, setMobileOpen] = React.useState(false);
   React.useEffect(refreshIcons, [openMenu]);
 
   const nav = (page) => (e) => {
     e.preventDefault();
     setOpenMenu(null);
+    setMobileOpen(false);
     onNav(page);
   };
 
@@ -78,7 +80,7 @@ const Header = ({ onNav, current }) => {
     <>
       <div style={topbarStyles.topbar}>
         <div className="container" style={topbarStyles.topbarInner}>
-          <div style={topbarStyles.topbarLeft}>
+          <div className="topbar-info" style={topbarStyles.topbarLeft}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
               <Icon name="map-pin" size={12} color="currentColor" />
               Travessa Teófilo Condurú, 399 — Belém / PA
@@ -98,12 +100,12 @@ const Header = ({ onNav, current }) => {
         </div>
       </div>
       <header style={headerStyles.header}>
-        <div className="container" style={headerStyles.row}>
+        <div className="container header-row" style={headerStyles.row}>
           <a href="#home" onClick={nav('home')} style={headerStyles.brand}>
-            <img src={(window.__resources && window.__resources.logoHeader) || "assets/logo-horizontal.png"} alt="Norte Signs" style={{ height: 56 }} />
+            <img src={(window.__resources && window.__resources.logoHeader) || "assets/logo-horizontal.png"} alt="Norte Signs" className="brand-logo" style={{ height: 56 }} />
           </a>
 
-          <nav style={headerStyles.nav}>
+          <nav className="nav-desktop" style={headerStyles.nav}>
             <a href="#home" onClick={nav('home')} style={current==='home' ? headerStyles.navActive : headerStyles.navLink}>Início</a>
 
             <div
@@ -162,10 +164,23 @@ const Header = ({ onNav, current }) => {
             <a href="#projetos" onClick={nav('projetos')} style={current==='projetos' ? headerStyles.navActive : headerStyles.navLink}>Projetos</a>
           </nav>
 
-          <a href="https://wa.me/559132537988" target="_blank" rel="noopener" className="btn btn--primary" style={{ textDecoration: 'none' }}>
+          <a href="https://wa.me/559132537988" target="_blank" rel="noopener" className="btn btn--primary header-cta" style={{ textDecoration: 'none' }}>
             <WhatsAppGlyph size={16}/> Orçamento
           </a>
+
+          <button type="button" className="menu-btn" aria-label="Menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d={mobileOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'} />
+            </svg>
+          </button>
         </div>
+        {mobileOpen && (
+          <nav className="menu-mobile">
+            {[['home', 'Início'], ['servicos', 'Serviços'], ['produtos', 'Produtos'], ['sobre', 'Sobre nós'], ['projetos', 'Projetos']].map(([page, label]) => (
+              <a key={page} href={'#' + page} onClick={nav(page)} aria-current={current === page ? 'page' : undefined}>{label}</a>
+            ))}
+          </nav>
+        )}
       </header>
     </>
   );
